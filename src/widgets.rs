@@ -1,8 +1,8 @@
 //! Custom-painted widgets that give the app its own look.
 
 use eframe::egui::{
-    self, pos2, vec2, Color32, CornerRadius, CursorIcon, FontId, Frame, Margin, Pos2, Rect,
-    Response, RichText, Sense, Shape, Stroke, StrokeKind, Ui,
+    self, pos2, vec2, Color32, CornerRadius, CursorIcon, Frame, Margin, Rect, Response, RichText,
+    Sense, Shape, Stroke, StrokeKind, Ui,
 };
 
 use crate::theme::*;
@@ -437,30 +437,4 @@ pub fn stat_block(ui: &mut Ui, label: &str, value: &str) {
         );
         ui.label(RichText::new(value).font(font_medium(13.0)).color(TEXT));
     });
-}
-
-/// Helper to center a widget text and return the font used for labels.
-pub fn label_font(size: f32) -> FontId {
-    font_medium(size)
-}
-
-/// Paint a simple chevron-down (used by custom combo if needed).
-pub fn chevron_down(p: &egui::Painter, center: Pos2, size: f32, color: Color32) {
-    let s = Stroke::new(1.6_f32, color);
-    let w = size * 0.5;
-    let h = size * 0.28;
-    p.line_segment(
-        [
-            pos2(center.x - w, center.y - h),
-            pos2(center.x, center.y + h),
-        ],
-        s,
-    );
-    p.line_segment(
-        [
-            pos2(center.x + w, center.y - h),
-            pos2(center.x, center.y + h),
-        ],
-        s,
-    );
 }

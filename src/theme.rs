@@ -52,10 +52,6 @@ pub fn font_semibold(size: f32) -> FontId {
     FontId::new(size, FontFamily::Name("semibold".into()))
 }
 
-pub fn font_bold(size: f32) -> FontId {
-    FontId::new(size, FontFamily::Name("bold".into()))
-}
-
 pub fn font_mono(size: f32) -> FontId {
     FontId::new(size, FontFamily::Monospace)
 }
@@ -124,10 +120,10 @@ fn build_visuals() -> Visuals {
     v.warn_fg_color = WARNING;
 
     v.selection.bg_fill = ACCENT_SOFT;
-    v.selection.stroke = Stroke::new(1.0, ACCENT);
+    v.selection.stroke = Stroke::new(1.0_f32, ACCENT);
 
     v.window_corner_radius = CornerRadius::same(12);
-    v.window_stroke = Stroke::new(1.0, BORDER_STRONG);
+    v.window_stroke = Stroke::new(1.0_f32, BORDER_STRONG);
     v.window_shadow = Shadow {
         offset: [0, 8],
         blur: 24,
@@ -147,9 +143,9 @@ fn build_visuals() -> Visuals {
     let widget = |bg: Color32, stroke: Color32, fg: Color32| WidgetVisuals {
         bg_fill: bg,
         weak_bg_fill: bg,
-        bg_stroke: Stroke::new(1.0, stroke),
+        bg_stroke: Stroke::new(1.0_f32, stroke),
         corner_radius: radius,
-        fg_stroke: Stroke::new(1.0, fg),
+        fg_stroke: Stroke::new(1.0_f32, fg),
         expansion: 0.0,
     };
 

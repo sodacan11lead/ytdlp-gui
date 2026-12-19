@@ -327,7 +327,13 @@ pub fn parse_progress(line: &str) -> Option<Progress> {
     }
     let clean = |v: &str| -> Option<String> {
         let t = v.trim();
-        if t.is_empty() || t == "NA" || t == "N/A" || t.eq_ignore_ascii_case("unknown") || t == "None" {
+        let lower = t.to_ascii_lowercase();
+        if t.is_empty()
+            || t == "NA"
+            || t == "N/A"
+            || t == "None"
+            || lower.starts_with("unknown")
+        {
             None
         } else {
             Some(t.to_string())
