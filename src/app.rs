@@ -5,8 +5,8 @@ use std::sync::mpsc::{Receiver, TryRecvError};
 use std::time::{Duration, Instant};
 
 use eframe::egui::{
-    self, Align, Color32, Context, CornerRadius, FontId, Frame, Layout, Margin, RichText, ScrollArea,
-    Stroke, TextEdit, Ui,
+    self, Align, Color32, Context, CornerRadius, Frame, Layout, Margin, RichText, ScrollArea, Stroke,
+    TextEdit, Ui,
 };
 
 use crate::download::{spawn_download, spawn_info, DownloadHandle, MediaInfo, WorkerEvent};
@@ -94,7 +94,7 @@ pub struct App {
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        theme::install(&cc.egui_ctx);
+        crate::theme::install(&cc.egui_ctx);
         let output_dir = tools::default_download_dir()
             .to_string_lossy()
             .into_owned();
@@ -544,7 +544,7 @@ impl App {
     fn tools_banner(&mut self, ui: &mut Ui) {
         Frame::NONE
             .fill(WARNING_SOFT)
-            .stroke(Stroke::new(1.0, widgets::with_alpha(WARNING, 90)))
+            .stroke(Stroke::new(1.0_f32, widgets::with_alpha(WARNING, 90)))
             .corner_radius(CornerRadius::same(12))
             .inner_margin(Margin::same(14))
             .show(ui, |ui| {
@@ -636,7 +636,7 @@ impl App {
                 InfoState::Ready(info) => {
                     Frame::NONE
                         .fill(FIELD_BG)
-                        .stroke(Stroke::new(1.0, BORDER))
+                        .stroke(Stroke::new(1.0_f32, BORDER))
                         .corner_radius(CornerRadius::same(10))
                         .inner_margin(Margin::symmetric(12, 10))
                         .show(ui, |ui| {
@@ -971,7 +971,7 @@ impl App {
             if self.show_advanced {
                 Frame::NONE
                     .fill(FIELD_BG)
-                    .stroke(Stroke::new(1.0, BORDER))
+                    .stroke(Stroke::new(1.0_f32, BORDER))
                     .corner_radius(CornerRadius::same(10))
                     .inner_margin(Margin::same(12))
                     .show(ui, |ui| {
@@ -1018,7 +1018,7 @@ impl App {
         if self.show_log {
             Frame::NONE
                 .fill(FIELD_BG)
-                .stroke(Stroke::new(1.0, BORDER))
+                .stroke(Stroke::new(1.0_f32, BORDER))
                 .corner_radius(CornerRadius::same(10))
                 .inner_margin(Margin::same(10))
                 .show(ui, |ui| {

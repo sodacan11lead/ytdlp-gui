@@ -30,7 +30,7 @@ pub fn with_alpha(color: Color32, alpha: u8) -> Color32 {
 pub fn card<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
     Frame::NONE
         .fill(CARD_BG)
-        .stroke(Stroke::new(1.0, BORDER))
+        .stroke(Stroke::new(1.0_f32, BORDER))
         .corner_radius(CornerRadius::same(14))
         .inner_margin(Margin::same(18))
         .show(ui, |ui| {
@@ -59,7 +59,7 @@ pub fn secondary_button(ui: &mut Ui, label: &str, enabled: bool, width: f32, hei
     )
     .fill(if enabled { ELEVATED } else { FIELD_BG })
     .stroke(Stroke::new(
-        1.0,
+        1.0_f32,
         if enabled { BORDER_STRONG } else { BORDER },
     ))
     .corner_radius(CornerRadius::same(9))
@@ -98,7 +98,7 @@ pub fn status_pill(ui: &mut Ui, dot: Color32, text: String, tooltip: Option<Stri
     p.rect_stroke(
         rect,
         CornerRadius::same(14),
-        Stroke::new(1.0, BORDER),
+        Stroke::new(1.0_f32, BORDER),
         StrokeKind::Inside,
     );
     p.circle_filled(pos2(rect.min.x + 15.5, rect.center().y), 3.5, dot);
@@ -127,7 +127,7 @@ pub fn segmented<T: PartialEq + Copy>(
     let mut changed = false;
     Frame::NONE
         .fill(ELEVATED)
-        .stroke(Stroke::new(1.0, BORDER))
+        .stroke(Stroke::new(1.0_f32, BORDER))
         .corner_radius(CornerRadius::same(11))
         .inner_margin(Margin::same(4))
         .show(ui, |ui| {
@@ -152,7 +152,7 @@ pub fn segmented<T: PartialEq + Copy>(
                         p.rect_stroke(
                             rect,
                             CornerRadius::same(8),
-                            Stroke::new(1.0, with_alpha(ACCENT, 130)),
+                            Stroke::new(1.0_f32, with_alpha(ACCENT, 130)),
                             StrokeKind::Inside,
                         );
                     } else if hov > 0.0 {
@@ -228,7 +228,7 @@ pub fn primary_button(
         painter.rect_stroke(
             rect.expand(2.0),
             CornerRadius::same(radius + 2),
-            Stroke::new(1.5, ACCENT_HOVER),
+            Stroke::new(1.5_f32, ACCENT_HOVER),
             StrokeKind::Outside,
         );
     }
@@ -241,7 +241,7 @@ pub fn primary_button(
     let start_x = rect.center().x - total / 2.0;
     let cy = rect.center().y;
     let ix = start_x + icon_w / 2.0;
-    let stroke = Stroke::new(1.9, text_color);
+    let stroke = Stroke::new(1.9_f32, text_color);
     // Down arrow
     painter.line_segment([pos2(ix, cy - 7.0), pos2(ix, cy + 1.5)], stroke);
     painter.line_segment([pos2(ix - 4.0, cy - 2.0), pos2(ix, cy + 2.5)], stroke);
@@ -290,7 +290,7 @@ pub fn outline_button(
     p.rect_stroke(
         rect,
         radius,
-        Stroke::new(1.1, with_alpha(color, 190)),
+        Stroke::new(1.1_f32, with_alpha(color, 190)),
         StrokeKind::Inside,
     );
 
@@ -322,7 +322,7 @@ pub fn progress_bar(ui: &mut Ui, fraction: Option<f32>, height: f32, time: f64) 
     p.rect_stroke(
         rect,
         outer_r,
-        Stroke::new(1.0, BORDER),
+        Stroke::new(1.0_f32, BORDER),
         StrokeKind::Inside,
     );
 
@@ -371,7 +371,7 @@ pub fn logo(ui: &mut Ui, size: f32) {
     p.rect_stroke(
         rect.shrink(0.75),
         CornerRadius::same(r.saturating_sub(1)),
-        Stroke::new(1.0, with_alpha(Color32::WHITE, 55)),
+        Stroke::new(1.0_f32, with_alpha(Color32::WHITE, 55)),
         StrokeKind::Inside,
     );
     // Play triangle
@@ -446,7 +446,7 @@ pub fn label_font(size: f32) -> FontId {
 
 /// Paint a simple chevron-down (used by custom combo if needed).
 pub fn chevron_down(p: &egui::Painter, center: Pos2, size: f32, color: Color32) {
-    let s = Stroke::new(1.6, color);
+    let s = Stroke::new(1.6_f32, color);
     let w = size * 0.5;
     let h = size * 0.28;
     p.line_segment(

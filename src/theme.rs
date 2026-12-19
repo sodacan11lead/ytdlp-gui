@@ -1,8 +1,9 @@
 //! Dark theme, bundled fonts and shared visual constants.
 
+use eframe::egui::style::{WidgetVisuals, Widgets};
 use eframe::egui::{
     self, Color32, Context, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Shadow,
-    Stroke, TextStyle, Visuals, WidgetVisuals, Widgets,
+    Stroke, TextStyle, Visuals,
 };
 use std::sync::Arc;
 
